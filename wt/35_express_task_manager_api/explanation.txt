@@ -1,0 +1,1 @@
+Express task manager API. It handles adding, viewing, updating, and deleting tasks with JSON responses. Describe the REST routes and how the server manages task status data.

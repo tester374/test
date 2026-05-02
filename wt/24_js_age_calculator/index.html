@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; color: #222; display: flex; justify-content: center; padding: 24px; }
+        .card { background: white; padding: 24px; border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); width: 320px; }
+        input, button { width: 100%; padding: 10px 12px; margin-top: 12px; border-radius: 8px; border: 1px solid #ccc; }
+        button { background: #1070ca; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 16px; background: #eef2ff; padding: 12px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Age Calculator</h1>
+        <input type="date" id="birthdate" />
+        <button onclick="calculateAge()">Calculate Age</button>
+        <div id="result" class="result">Enter your birth date and click calculate.</div>
+    </div>
+    <script>
+        function calculateAge() {
+            const input = document.getElementById('birthdate').value;
+            const result = document.getElementById('result');
+
+            if (!input) {
+                result.textContent = 'Please select a birth date.';
+                return;
+            }
+
+            const birth = new Date(input);
+            const now = new Date();
+            let years = now.getFullYear() - birth.getFullYear();
+            let months = now.getMonth() - birth.getMonth();
+            let days = now.getDate() - birth.getDate();
+
+            // Adjust months and days when the current day/month is earlier than birth day/month
+            if (days < 0) {
+                months -= 1;
+                days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+            }
+            if (months < 0) {
+                years -= 1;
+                months += 12;
+            }
+
+            result.textContent = `Age is ${years} years, ${months} months and ${days} days.`;
+        }
+    </script>
+</body>
+</html>

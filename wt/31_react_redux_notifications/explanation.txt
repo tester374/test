@@ -1,0 +1,1 @@
+React + Redux notification manager. Users can add and dismiss notifications. For viva, explain the Redux notification state, actions for add/remove, reducer updates, and how notifications render based on current state.

@@ -1,0 +1,1 @@
+Student CRUD system using PHP and MySQL. The frontend provides a simple form to add student records and a table to view, edit, or delete stored records. In viva, explain how HTML forms send data to PHP, how PHP uses SQL queries for Create, Read, Update, and Delete, and how the UI shows current records and edit controls.

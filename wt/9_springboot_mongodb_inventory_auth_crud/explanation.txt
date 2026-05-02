@@ -1,0 +1,1 @@
+Spring Boot app with MongoDB for inventory management and authentication. The project is backend-focused, exposing REST endpoints to create, read, update, and delete inventory items. In viva, explain the backend architecture, the REST API flow, and how frontend clients would call those APIs. Mention the role of MongoDB as a document database.

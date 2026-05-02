@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Currency Converter</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #f2f4f8; }
+        .card { background: white; padding: 24px; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.12); width: 320px; }
+        input, button { width: 100%; padding: 10px 12px; margin-top: 12px; border-radius: 10px; border: 1px solid #ccc; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        function Converter() {
+            // React state for the input USD value and the converted string result
+            const [usd, setUsd] = React.useState('');
+            const [result, setResult] = React.useState('');
+            const rate = 83.5; // conversion rate from USD to INR
+
+            function convert() {
+                const value = parseFloat(usd);
+                if (isNaN(value)) {
+                    setResult('Enter a valid number');
+                    return;
+                }
+                setResult(`₹${(value * rate).toFixed(2)}`);
+            }
+
+            return (
+                <div className="card">
+                    <h2>Dollar to Rupee</h2>
+                    <input type="number" placeholder="Amount in USD" value={usd} onChange={e => setUsd(e.target.value)} />
+                    <button onClick={convert}>Convert</button>
+                    <p style={{ marginTop: '16px' }}>{result}</p>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<Converter />);
+    </script>
+</body>
+</html>

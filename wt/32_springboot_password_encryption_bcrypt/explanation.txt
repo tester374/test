@@ -1,0 +1,1 @@
+Spring Boot application demonstrating password encryption with BCrypt. Talk about securing passwords before storing them, using BCryptPasswordEncoder, and verifying hashed passwords during login. The focus is on backend security.

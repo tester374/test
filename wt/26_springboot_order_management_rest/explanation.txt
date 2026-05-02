@@ -1,0 +1,1 @@
+Spring Boot REST API for order management. It allows creating, viewing, updating, and deleting orders through API endpoints. Discuss controllers, REST routes, request/response JSON, and the backend logic for order operations in the viva.

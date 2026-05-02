@@ -1,0 +1,1 @@
+Express REST API for blog management. It supports creating, reading, updating, and deleting blog posts in JSON format. In viva, explain Express routing, CRUD endpoints, and how Postman or frontend apps can use the API.

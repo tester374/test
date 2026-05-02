@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Operations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Array Operations</h1>
+        <p>Enter numbers separated by commas. Then choose an operation.</p>
+        <!-- Input field for the user array -->
+        <input id="arrayInput" placeholder="e.g. 5,3,8,1" />
+        <div class="buttons">
+            <button onclick="runOperation('reverse')">Reverse</button>
+            <button onclick="runOperation('sort')">Sort</button>
+            <button onclick="runOperation('search')">Search</button>
+        </div>
+        <div id="searchArea" class="search-block" style="display:none;">
+            <!-- Input field shown only for search operation -->
+            <input id="searchValue" placeholder="Search value" />
+        </div>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function parseArray() {
+            // Get the text from the input and convert it into a number array
+            const text = document.getElementById('arrayInput').value;
+            return text.split(',')
+                .map(v => v.trim())
+                .filter(Boolean)
+                .map(Number);
+        }
+
+        function runOperation(op) {
+            const arr = parseArray();
+            let output = '';
+
+            if (!arr.length) {
+                output = 'Please enter numbers separated by commas.';
+            } else if (op === 'reverse') {
+                // Reverse the array order
+                output = 'Reversed: ' + arr.reverse().join(', ');
+            } else if (op === 'sort') {
+                // Sort numerically using slice() to avoid mutating the original array in future use
+                output = 'Sorted: ' + arr.slice().sort((a,b) => a - b).join(', ');
+            } else if (op === 'search') {
+                const term = Number(document.getElementById('searchValue').value);
+                if (isNaN(term)) {
+                    output = 'Enter a valid search number.';
+                } else {
+                    const found = arr.indexOf(term);
+                    output = found === -1 ? term + ' not found' : term + ' found at index ' + found;
+                }
+            }
+
+            document.getElementById('result').textContent = output;
+            document.getElementById('searchArea').style.display = op === 'search' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

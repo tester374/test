@@ -1,0 +1,1 @@
+Electricity bill calculator using PHP. The frontend accepts unit consumption and submits it to PHP, which applies slab-based rates and displays the calculated bill. For viva, describe the HTML form, the PHP arithmetic logic, and the condition structure for different unit slabs. Highlight how user input is validated and results are shown on the same page.

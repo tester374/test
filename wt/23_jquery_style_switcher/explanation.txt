@@ -1,0 +1,1 @@
+Style switcher built with jQuery. Three buttons apply different style themes across the page. In viva, describe the button event handlers, how jQuery changes CSS classes or styles, and how the page updates without reloading.

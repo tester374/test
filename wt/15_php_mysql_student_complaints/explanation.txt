@@ -1,0 +1,1 @@
+Student complaints portal using PHP and MySQL. It provides student login, complaint submission, and an admin page to review complaints. Explain the frontend forms for login and complaint creation, and the backend MySQL queries that store and show complaint records. Highlight the admin workflow for viewing all complaints.

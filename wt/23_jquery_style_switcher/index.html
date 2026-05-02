@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Switcher</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 24px; }
+        .theme { padding: 20px; border-radius: 12px; margin-top: 20px; }
+        button { margin-right: 10px; padding: 10px 16px; border: 1px solid #555; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>jQuery Style Switcher</h1>
+    <div>
+        <button id="light">Light</button>
+        <button id="dark">Dark</button>
+        <button id="colorful">Colorful</button>
+    </div>
+    <div id="content" class="theme">
+        <h2>Page Title</h2>
+        <p>This paragraph shows the current style theme. Click any button to change the page style instantly.</p>
+    </div>
+    <script>
+        function applyTheme(bg, text) {
+            $('#content').css({ background: bg, color: text });
+            $('body').css('background', bg === '#fff' ? '#f4f4f4' : '#222');
+        }
+
+        // Attach click handlers to each button
+        $('#light').click(() => applyTheme('#fff', '#111'));
+        $('#dark').click(() => applyTheme('#333', '#f7f7f7'));
+        $('#colorful').click(() => applyTheme('#ffefd5', '#4b0082'));
+    </script>
+</body>
+</html>

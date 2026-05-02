@@ -1,0 +1,1 @@
+React currency converter app that converts dollars to rupees using React state and event handlers. The UI has an input field and a convert button. For viva, describe the useState hook, input change handling, and how the conversion result is calculated and displayed.

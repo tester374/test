@@ -1,0 +1,1 @@
+Airplane seat booking system in PHP. It displays seat availability and allows booking a seat by entering seat number and passenger name. In viva, explain the seat map UI, how booked seats are marked, and how the booking form sends data to the PHP backend to reserve a seat.

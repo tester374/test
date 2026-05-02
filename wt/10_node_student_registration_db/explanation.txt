@@ -1,0 +1,1 @@
+Node.js student registration project that stores student details in a database and provides an API to view records. In the viva, explain the Express server, how routes accept data, and how the database connection stores student information. Mention that the frontend flow is simple: a browser request submits data to the Node server and the server returns the saved records.

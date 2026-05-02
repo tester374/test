@@ -1,0 +1,44 @@
+/* Global reset to make layout more predictable */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: Arial, sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Full-screen background video */
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* Main page content container */
+.page {
+    position: relative;
+    padding: 30px;
+    background: rgba(0,0,0,0.65);
+    max-width: 900px;
+    margin: 40px auto;
+    border-radius: 14px;
+}
+
+header h1 { font-size: 2.8rem; margin-bottom: 8px; }
+header p { font-size: 1.1rem; color: #d0d0d0; }
+.intro { margin: 20px 0; line-height: 1.6; }
+
+/* Grid layout for two columns */
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.column h2 { margin-bottom: 10px; color: #ffd700; }
+.column ul { list-style: disc inside; margin-top: 10px; }
+.column p, .column li { margin-bottom: 8px; color: #ddd; }
+
+/* Responsive break point for smaller screens */
+@media (max-width: 720px) {
+    .columns { grid-template-columns: 1fr; }
+}

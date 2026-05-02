@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Redux Product Filter</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/redux@4/dist/redux.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 30px; }
+        .app { max-width: 900px; margin: 0 auto; }
+        .filters, .products { background: white; padding: 18px; border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); margin-bottom: 18px; }
+        select, input, button { padding: 10px; border-radius: 10px; border: 1px solid #ccc; }
+        .product { padding: 12px; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const PRODUCTS = [
+            { id: 1, name: 'Laptop', category:'Electronics', price: 65000 },
+            { id: 2, name: 'Mouse', category:'Electronics', price: 1200 },
+            { id: 3, name: 'Chair', category:'Furniture', price: 8500 },
+            { id: 4, name: 'Jeans', category:'Clothing', price: 1499 }
+        ];
+
+        // Redux action types
+        const SET_CATEGORY = 'SET_CATEGORY';
+        const SET_MAX_PRICE = 'SET_MAX_PRICE';
+        const RESET = 'RESET';
+
+        const initialState = { category: 'All', maxPrice: 100000 };
+
+        function reducer(state = initialState, action) {
+            switch(action.type) {
+                case SET_CATEGORY:
+                    return { ...state, category: action.payload };
+                case SET_MAX_PRICE:
+                    return { ...state, maxPrice: action.payload };
+                case RESET:
+                    return initialState;
+                default:
+                    return state;
+            }
+        }
+
+        const store = Redux.createStore(reducer);
+
+        function App() {
+            const [state, setState] = React.useState(store.getState());
+
+            React.useEffect(() => store.subscribe(() => setState(store.getState())), []);
+
+            const filtered = PRODUCTS.filter(p =>
+                (state.category === 'All' || p.category === state.category) &&
+                p.price <= state.maxPrice
+            );
+
+            return (
+                <div className="app">
+                    <h1>Product Filter</h1>
+                    <div className="filters">
+                        <label>Category:</label>
+                        <select value={state.category} onChange={e => store.dispatch({ type: SET_CATEGORY, payload: e.target.value })}>
+                            <option>All</option>
+                            <option>Electronics</option>
+                            <option>Furniture</option>
+                            <option>Clothing</option>
+                        </select>
+                        <label style={{ marginLeft: '16px' }}>Max Price:</label>
+                        <input type="number" value={state.maxPrice} onChange={e => store.dispatch({ type: SET_MAX_PRICE, payload: Number(e.target.value) })} style={{ width: '120px' }} />
+                        <button onClick={() => store.dispatch({ type: RESET })} style={{ marginLeft: '16px' }}>Reset</button>
+                    </div>
+                    <div className="products">
+                        {filtered.length ? filtered.map(p => (
+                            <div key={p.id} className="product"><strong>{p.name}</strong> - {p.category} - ₹{p.price}</div>
+                        )) : <div>No products match.</div>}
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>

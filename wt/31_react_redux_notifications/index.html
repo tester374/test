@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Redux Notifications</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/redux@4/dist/redux.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 24px; background: #f4f7fb; }
+        .app { max-width: 560px; margin: 0 auto; }
+        .notification { background: #fff; padding: 14px 16px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); display: flex; justify-content: space-between; }
+        button { padding: 10px 14px; border-radius: 10px; border: 1px solid #777; background: #007bff; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        // Redux action types tell the reducer what to do
+        const ADD = 'ADD';
+        const REMOVE = 'REMOVE';
+        const initialState = { notifications: [] };
+
+        function reducer(state = initialState, action) {
+            if (action.type === ADD) {
+                // Add a new notification object to the array
+                return { notifications: [...state.notifications, action.payload] };
+            }
+            if (action.type === REMOVE) {
+                // Remove the notification by id
+                return { notifications: state.notifications.filter(n => n.id !== action.payload) };
+            }
+            return state;
+        }
+
+        const store = Redux.createStore(reducer);
+
+        function App() {
+            const [state, setState] = React.useState(store.getState());
+            React.useEffect(() => store.subscribe(() => setState(store.getState())), []);
+
+            function addNotification() {
+                const id = Date.now();
+                // Dispatch ADD action to update the Redux store
+                store.dispatch({ type: ADD, payload: { id, text: 'New notification ' + id } });
+            }
+
+            return (
+                <div className="app">
+                    <h1>Notifications</h1>
+                    <button onClick={addNotification}>Add Notification</button>
+                    {state.notifications.length ? state.notifications.map(n => (
+                        <div key={n.id} className="notification">
+                            <span>{n.text}</span>
+                            <button onClick={() => store.dispatch({ type: REMOVE, payload: n.id })}>Dismiss</button>
+                        </div>
+                    )) : <p>No notifications yet.</p>}
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>

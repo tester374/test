@@ -1,0 +1,1 @@
+Spring Boot security project that locks accounts after repeated failed login attempts. Explain authentication flow, how failed attempts are tracked, and how the app prevents login after a threshold is reached.

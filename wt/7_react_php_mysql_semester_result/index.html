@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semester Result</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fb; padding: 30px; }
+        .card { max-width: 540px; margin: 0 auto; background: white; padding: 24px; border-radius: 16px; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        function ResultApp() {
+            // Store entered marks for each subject
+            const [marks, setMarks] = React.useState({ math: '', science: '', english: '', history: '' });
+            const [output, setOutput] = React.useState('Enter marks and click Calculate.');
+
+            function handleChange(e) {
+                // Update only the changed input field in the marks state
+                setMarks({ ...marks, [e.target.name]: e.target.value });
+            }
+
+            function calculate() {
+                const values = Object.values(marks).map(v => Number(v));
+                if (values.some(v => isNaN(v) || v < 0 || v > 100)) {
+                    setOutput('Please enter valid marks from 0 to 100.');
+                    return;
+                }
+                const total = values.reduce((a, b) => a + b, 0);
+                const average = total / values.length;
+                const status = average >= 40 ? 'Pass' : 'Fail';
+                setOutput(`Total: ${total}, Average: ${average.toFixed(2)}, Status: ${status}`);
+            }
+
+            return (
+                <div className="card">
+                    <h1>Semester Result</h1>
+                    {['math','science','english','history'].map(subject => (
+                        <div key={subject} style={{ marginTop: '12px' }}>
+                            <label style={{ display: 'block', marginBottom: '6px' }}>{subject.charAt(0).toUpperCase() + subject.slice(1)} Marks</label>
+                            <input type="number" name={subject} value={marks[subject]} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #ccc' }} />
+                        </div>
+                    ))}
+                    <button onClick={calculate} style={{ marginTop: '18px', padding: '12px 18px', border: 'none', borderRadius: '10px', background: '#007bff', color: 'white', cursor: 'pointer' }}>Calculate</button>
+                    <p style={{ marginTop: '20px' }}>{output}</p>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<ResultApp />);
+    </script>
+</body>
+</html>

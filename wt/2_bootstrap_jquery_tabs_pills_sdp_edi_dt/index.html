@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Tabs Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-button { padding: 10px 16px; border: 1px solid #888; background: #fff; cursor: pointer; }
+        .tab-button.active { background: #007bff; color: white; border-color: #007bff; }
+        .tab-panel { background: white; border: 1px solid #888; padding: 18px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <h1>VIT Project Relevance</h1>
+    <!-- Buttons act as tabs to show different content sections -->
+    <div class="tabs">
+        <button class="tab-button active" data-target="sdp">SDP</button>
+        <button class="tab-button" data-target="edi">EDI</button>
+        <button class="tab-button" data-target="dt">DT</button>
+        <button class="tab-button" data-target="course">Course</button>
+    </div>
+
+    <!-- Each panel is hidden or shown based on the selected tab -->
+    <div id="sdp" class="tab-panel">
+        <h2>SDP</h2>
+        <p>SDP is about real software development, team work, design, coding and testing.</p>
+    </div>
+    <div id="edi" class="tab-panel" style="display:none">
+        <h2>EDI</h2>
+        <p>EDI shows innovation, prototyping and engineering design projects.</p>
+    </div>
+    <div id="dt" class="tab-panel" style="display:none">
+        <h2>DT</h2>
+        <p>DT is user-centered design and problem solving with empathy.</p>
+    </div>
+    <div id="course" class="tab-panel" style="display:none">
+        <h2>Course Projects</h2>
+        <p>Course projects apply subject knowledge, such as web tech and databases.</p>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.tab-button');
+        buttons.forEach(btn => btn.addEventListener('click', () => {
+            // Remove active style from all buttons
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Hide all tab contents, then show the selected one
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.style.display = 'none');
+            document.getElementById(btn.dataset.target).style.display = 'block';
+        }));
+    </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+PHP form handling project demonstrating GET, POST, cookies, and sessions. The frontend includes a form to collect name, email and password, and the backend PHP code processes the input and stores a cookie or session as needed. Explain the difference between GET and POST, how form fields map to PHP $_POST variables, and how cookies and sessions maintain state across requests.

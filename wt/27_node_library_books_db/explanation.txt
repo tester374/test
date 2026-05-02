@@ -1,0 +1,1 @@
+Library book database using Node.js. It provides APIs to add books and view book records. In viva, explain the Express route design, database connection, and how a frontend or API client can call the server to manage books.

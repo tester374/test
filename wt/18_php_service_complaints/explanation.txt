@@ -1,0 +1,1 @@
+Service complaints system in PHP. The frontend lets users submit complaints about organizations with name, email, organization, type of complaint, and description. Talk about how the form data is sent to PHP and stored in the database, and how this creates a complaint management flow.

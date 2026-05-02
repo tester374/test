@@ -1,0 +1,1 @@
+Spring Boot bookstore application backed by MySQL. The project offers home, login, catalog, and registration features in a responsive website. In viva, mention Spring Boot controllers, views or API endpoints, database interaction with MySQL, and the frontend user flow for browsing books, logging in, and registering.
