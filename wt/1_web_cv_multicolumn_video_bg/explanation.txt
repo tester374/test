@@ -1,1 +1,6 @@
 Responsive CV page with a video background and multiple column layout. Frontend is built using HTML, Bootstrap classes and a little jQuery to show page content smoothly. In the viva, explain the page structure: header, contact details, skills, education and projects sections. Mention how Bootstrap grid divides content into columns and how the video tag provides a background media layer. Focus on responsive design and basic HTML tags used for text, lists, images, and cards.
+
+Run commands:
+- cd wt/1_web_cv_multicolumn_video_bg
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

@@ -1,1 +1,7 @@
 Express task manager API. It handles adding, viewing, updating, and deleting tasks with JSON responses. Describe the REST routes and how the server manages task status data.
+
+Run commands:
+- cd wt/35_express_task_manager_api
+- npm install
+- npm start
+- Open http://localhost:8080 or the port displayed by the app

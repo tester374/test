@@ -1,1 +1,6 @@
 Spring Boot REST API for order management. It allows creating, viewing, updating, and deleting orders through API endpoints. Discuss controllers, REST routes, request/response JSON, and the backend logic for order operations in the viva.
+
+Run commands:
+- cd wt/26_springboot_order_management_rest
+- mvn spring-boot:run
+- Open http://localhost:8080 or the port displayed by the app

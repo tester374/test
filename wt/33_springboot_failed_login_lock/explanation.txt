@@ -1,1 +1,6 @@
 Spring Boot security project that locks accounts after repeated failed login attempts. Explain authentication flow, how failed attempts are tracked, and how the app prevents login after a threshold is reached.
+
+Run commands:
+- cd wt/33_springboot_failed_login_lock
+- mvn spring-boot:run
+- Open http://localhost:8080 or the port displayed by the app

@@ -1,1 +1,6 @@
 React app for toggling light and dark theme. It uses useState to store the current mode and changes styles dynamically. In viva, explain the theme toggle button, state-driven class switching, and how React rerenders the UI when theme state changes.
+
+Run commands:
+- cd wt/28_react_light_dark_toggle
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

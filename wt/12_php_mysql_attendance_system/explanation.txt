@@ -1,1 +1,6 @@
 Attendance management system with PHP and MySQL. It includes student registration and a teacher attendance page with checkboxes for present students. In viva, describe the registration form, the attendance form with date and student selection, and the backend SQL operations to insert or update records. Emphasize the use of PHP loops to render student rows and checkboxes.
+
+Run commands:
+- cd wt/12_php_mysql_attendance_system
+- php -S localhost:8000
+- Open http://localhost:8000 in the browser

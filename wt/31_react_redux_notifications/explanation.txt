@@ -1,1 +1,6 @@
 React + Redux notification manager. Users can add and dismiss notifications. For viva, explain the Redux notification state, actions for add/remove, reducer updates, and how notifications render based on current state.
+
+Run commands:
+- cd wt/31_react_redux_notifications
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

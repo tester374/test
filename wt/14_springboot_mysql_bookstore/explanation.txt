@@ -1,1 +1,6 @@
 Spring Boot bookstore application backed by MySQL. The project offers home, login, catalog, and registration features in a responsive website. In viva, mention Spring Boot controllers, views or API endpoints, database interaction with MySQL, and the frontend user flow for browsing books, logging in, and registering.
+
+Run commands:
+- cd wt/14_springboot_mysql_bookstore
+- mvn spring-boot:run
+- Open http://localhost:8080 or the port displayed by the app

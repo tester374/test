@@ -1,1 +1,6 @@
 React + Redux product filter app. The UI filters products by category and price range. In viva, mention Redux store, actions, reducer, and how filter state controls which products appear in the list.
+
+Run commands:
+- cd wt/30_react_redux_product_filter
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

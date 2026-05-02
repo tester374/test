@@ -1,1 +1,6 @@
 Tic-Tac-Toe game built with PHP. The frontend is a simple 3x3 grid where players choose cells, and the server updates the game state and declares a winner. In viva, describe the game board, how each move submits to PHP, and how the backend checks for row/column/diagonal wins.
+
+Run commands:
+- cd wt/20_php_tic_tac_toe
+- php -S localhost:8000
+- Open http://localhost:8000 in the browser

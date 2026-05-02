@@ -1,1 +1,6 @@
 Student record manager using PHP and MySQL. It shows a table of students and provides edit/delete controls plus an add form. Explain the HTML table, how each record includes action buttons, and how PHP updates or deletes records based on user input.
+
+Run commands:
+- cd wt/21_php_student_edit_delete
+- php -S localhost:8000
+- Open http://localhost:8000 in the browser

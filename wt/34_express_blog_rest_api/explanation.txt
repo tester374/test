@@ -1,1 +1,7 @@
 Express REST API for blog management. It supports creating, reading, updating, and deleting blog posts in JSON format. In viva, explain Express routing, CRUD endpoints, and how Postman or frontend apps can use the API.
+
+Run commands:
+- cd wt/34_express_blog_rest_api
+- npm install
+- npm start
+- Open http://localhost:8080 or the port displayed by the app

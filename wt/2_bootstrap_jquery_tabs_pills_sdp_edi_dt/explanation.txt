@@ -1,1 +1,6 @@
 Tabs and pills example using Bootstrap and jQuery. This project demonstrates tab-based navigation for SDP, EDI, DT and course project descriptions. In the viva, explain the HTML tab structure with nav items and content panels, the Bootstrap CSS classes for styling, and the jQuery event handling that activates the correct tab. Emphasize how tab content is separated into sections and displayed dynamically.
+
+Run commands:
+- cd wt/2_bootstrap_jquery_tabs_pills_sdp_edi_dt
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

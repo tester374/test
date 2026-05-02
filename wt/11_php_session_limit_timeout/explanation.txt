@@ -1,1 +1,6 @@
 PHP session control project that limits concurrent sessions per user and implements a timeout. Explain how PHP sessions work, how the script counts active sessions, and how it expires sessions after 5 minutes. The frontend is a login page with a simple form and a dashboard link after login.
+
+Run commands:
+- cd wt/11_php_session_limit_timeout
+- php -S localhost:8000
+- Open http://localhost:8000 in the browser

@@ -1,1 +1,6 @@
 Age calculator using JavaScript. The frontend accepts a birth date and computes the exact age in years, months, and days. Explain the date input, JavaScript Date objects, difference calculation, and result display.
+
+Run commands:
+- cd wt/24_js_age_calculator
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

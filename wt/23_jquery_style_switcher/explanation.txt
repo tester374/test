@@ -1,1 +1,6 @@
 Style switcher built with jQuery. Three buttons apply different style themes across the page. In viva, describe the button event handlers, how jQuery changes CSS classes or styles, and how the page updates without reloading.
+
+Run commands:
+- cd wt/23_jquery_style_switcher
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

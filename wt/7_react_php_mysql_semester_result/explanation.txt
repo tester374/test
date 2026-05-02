@@ -1,1 +1,6 @@
 React frontend with PHP/MySQL backend for semester result calculation. The UI collects marks, computes total and pass/fail status, and may send data to PHP for storage. Explain React component structure, useState for state, and how props pass data between parent and child components, along with the backend role in saving or retrieving results.
+
+Run commands:
+- cd wt/7_react_php_mysql_semester_result
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

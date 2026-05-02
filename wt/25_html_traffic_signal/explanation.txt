@@ -1,1 +1,6 @@
 Traffic signal display using HTML and CSS. The page shows red, yellow, and green lights. In viva, describe how HTML divs represent lights, how CSS colors and shapes are applied, and how the page simulates a traffic signal layout.
+
+Run commands:
+- cd wt/25_html_traffic_signal
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

@@ -1,1 +1,6 @@
 Spring Boot application demonstrating password encryption with BCrypt. Talk about securing passwords before storing them, using BCryptPasswordEncoder, and verifying hashed passwords during login. The focus is on backend security.
+
+Run commands:
+- cd wt/32_springboot_password_encryption_bcrypt
+- mvn spring-boot:run
+- Open http://localhost:8080 or the port displayed by the app

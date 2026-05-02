@@ -1,1 +1,6 @@
 HTML canvas drawing project using JavaScript. The page captures mouse clicks and draws shapes like lines and rectangles. In viva, explain the canvas tag, the drawing context, mouse event listeners, and how JavaScript draws shapes based on coordinates.
+
+Run commands:
+- cd wt/22_html_canvas_draw_shapes
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

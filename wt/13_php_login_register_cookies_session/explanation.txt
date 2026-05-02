@@ -1,1 +1,6 @@
 Login and registration system using PHP, MySQL, cookies, and sessions. The frontend has a registration page, login page, and protected dashboard. Explain in viva the registration form fields, login validation, how cookies remember the email, and how sessions keep the user logged in across pages.
+
+Run commands:
+- cd wt/13_php_login_register_cookies_session
+- php -S localhost:8000
+- Open http://localhost:8000 in the browser

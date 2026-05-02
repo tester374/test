@@ -1,1 +1,6 @@
 React feedback form with controlled inputs and useRef usage. The frontend collects student feedback and displays validation or submission state. In viva, explain controlled components, state management with useState, and direct DOM access using useRef. Mention how React updates the screen automatically when form data changes.
+
+Run commands:
+- cd wt/8_react_feedback_form
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

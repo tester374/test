@@ -1,1 +1,6 @@
 React digital clock application. It uses useState and useEffect to update time every second and offers start/stop controls. Explain the timer hook, the time formatting logic, and how React updates the displayed clock continuously.
+
+Run commands:
+- cd wt/29_react_digital_clock
+- python3 -m http.server 8000
+- Open http://localhost:8000 in the browser

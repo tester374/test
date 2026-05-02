@@ -1,1 +1,6 @@
 Waste collection request form in PHP. The frontend collects user name, waste location, waste type, and description, then submits it to the backend. In viva, explain the HTML form structure and how PHP receives and stores the request data, enabling a simple waste pickup workflow.
+
+Run commands:
+- cd wt/17_php_waste_collection
+- php -S localhost:8000
+- Open http://localhost:8000 in the browser

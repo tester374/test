@@ -1,1 +1,7 @@
 Library book database using Node.js. It provides APIs to add books and view book records. In viva, explain the Express route design, database connection, and how a frontend or API client can call the server to manage books.
+
+Run commands:
+- cd wt/27_node_library_books_db
+- npm install
+- npm start
+- Open http://localhost:8080 or the port displayed by the app
