@@ -17,31 +17,44 @@
 <body>
     <div id="root"></div>
     <script type="text/babel">
+        // Define the main React component for currency conversion
         function Converter() {
-            // React state for the input USD value and the converted string result
+            // React state hook to manage the USD input value
             const [usd, setUsd] = React.useState('');
+            // React state hook to manage the conversion result display
             const [result, setResult] = React.useState('');
-            const rate = 83.5; // conversion rate from USD to INR
+            // Fixed conversion rate from USD to INR
+            const rate = 83.5;
 
+            // Function to perform the currency conversion
             function convert() {
+                // Parse the input value to a number
                 const value = parseFloat(usd);
+                // Check if the input is a valid number
                 if (isNaN(value)) {
+                    // Set error message if invalid
                     setResult('Enter a valid number');
                     return;
                 }
+                // Calculate and set the converted amount in INR
                 setResult(`₹${(value * rate).toFixed(2)}`);
             }
 
+            // Render the component JSX
             return (
                 <div className="card">
                     <h2>Dollar to Rupee</h2>
+                    {/* Input field for USD amount, controlled by React state */}
                     <input type="number" placeholder="Amount in USD" value={usd} onChange={e => setUsd(e.target.value)} />
+                    {/* Button to trigger conversion */}
                     <button onClick={convert}>Convert</button>
+                    {/* Display the conversion result */}
                     <p style={{ marginTop: '16px' }}>{result}</p>
                 </div>
             );
         }
 
+        // Render the Converter component into the DOM root element
         ReactDOM.createRoot(document.getElementById('root')).render(<Converter />);
     </script>
 </body>

@@ -17,18 +17,22 @@
 <body>
     <div id="root"></div>
     <script type="text/babel">
+        // Define the ThemeToggle React component
         function ThemeToggle() {
+            // React state hook to manage the current theme ('light' or 'dark')
             const [theme, setTheme] = React.useState('light');
-            // Choose page colors depending on the current theme state
+            // Dynamically set styles based on the current theme
             const styles = theme === 'light'
                 ? { background: '#f7f7f7', color: '#222' }
                 : { background: '#222', color: '#f7f7f7' };
 
+            // Render the component with theme-dependent styles
             return (
                 <div className="page" style={styles}>
                     <div className="card" style={{ background: theme === 'light' ? '#fff' : '#333', color: styles.color }}>
                         <h2>{theme === 'light' ? 'Light Mode' : 'Dark Mode'}</h2>
                         <p>Use React state to switch the theme.</p>
+                        {/* Button to toggle between light and dark themes */}
                         <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} style={{ background: theme === 'light' ? '#222' : '#eee', color: theme === 'light' ? '#fff' : '#111' }}>
                             Switch Theme
                         </button>
@@ -37,6 +41,7 @@
             );
         }
 
+        // Render the ThemeToggle component into the DOM
         ReactDOM.createRoot(document.getElementById('root')).render(<ThemeToggle />);
     </script>
 </body>

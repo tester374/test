@@ -19,6 +19,7 @@
 <body>
     <div id="root"></div>
     <script type="text/babel">
+        // Array of product objects with id, name, category, and price
         const PRODUCTS = [
             { id: 1, name: 'Laptop', category:'Electronics', price: 65000 },
             { id: 2, name: 'Mouse', category:'Electronics', price: 1200 },
@@ -26,43 +27,55 @@
             { id: 4, name: 'Jeans', category:'Clothing', price: 1499 }
         ];
 
-        // Redux action types
+        // Redux action type constants for setting category, max price, and reset
         const SET_CATEGORY = 'SET_CATEGORY';
         const SET_MAX_PRICE = 'SET_MAX_PRICE';
         const RESET = 'RESET';
 
+        // Initial state for the Redux store
         const initialState = { category: 'All', maxPrice: 100000 };
 
+        // Redux reducer function to handle state changes based on actions
         function reducer(state = initialState, action) {
             switch(action.type) {
                 case SET_CATEGORY:
+                    // Update the category filter
                     return { ...state, category: action.payload };
                 case SET_MAX_PRICE:
+                    // Update the max price filter
                     return { ...state, maxPrice: action.payload };
                 case RESET:
+                    // Reset to initial state
                     return initialState;
                 default:
                     return state;
             }
         }
 
+        // Create the Redux store with the reducer
         const store = Redux.createStore(reducer);
 
+        // Main App React component
         function App() {
+            // Local state to hold the current Redux store state
             const [state, setState] = React.useState(store.getState());
 
+            // Subscribe to store changes and update local state
             React.useEffect(() => store.subscribe(() => setState(store.getState())), []);
 
+            // Filter products based on current state filters
             const filtered = PRODUCTS.filter(p =>
                 (state.category === 'All' || p.category === state.category) &&
                 p.price <= state.maxPrice
             );
 
+            // Render the app with filters and product list
             return (
                 <div className="app">
                     <h1>Product Filter</h1>
                     <div className="filters">
                         <label>Category:</label>
+                        {/* Select dropdown to dispatch SET_CATEGORY action */}
                         <select value={state.category} onChange={e => store.dispatch({ type: SET_CATEGORY, payload: e.target.value })}>
                             <option>All</option>
                             <option>Electronics</option>
@@ -70,10 +83,13 @@
                             <option>Clothing</option>
                         </select>
                         <label style={{ marginLeft: '16px' }}>Max Price:</label>
+                        {/* Input to dispatch SET_MAX_PRICE action */}
                         <input type="number" value={state.maxPrice} onChange={e => store.dispatch({ type: SET_MAX_PRICE, payload: Number(e.target.value) })} style={{ width: '120px' }} />
+                        {/* Button to dispatch RESET action */}
                         <button onClick={() => store.dispatch({ type: RESET })} style={{ marginLeft: '16px' }}>Reset</button>
                     </div>
                     <div className="products">
+                        {/* Render filtered products or no match message */}
                         {filtered.length ? filtered.map(p => (
                             <div key={p.id} className="product"><strong>{p.name}</strong> - {p.category} - ₹{p.price}</div>
                         )) : <div>No products match.</div>}
@@ -82,6 +98,7 @@
             );
         }
 
+        // Render the App component into the DOM
         ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
 </body>

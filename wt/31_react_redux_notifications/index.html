@@ -18,11 +18,13 @@
 <body>
     <div id="root"></div>
     <script type="text/babel">
-        // Redux action types tell the reducer what to do
+        // Redux action type constants for adding and removing notifications
         const ADD = 'ADD';
         const REMOVE = 'REMOVE';
+        // Initial state with an empty notifications array
         const initialState = { notifications: [] };
 
+        // Redux reducer function to manage notifications state
         function reducer(state = initialState, action) {
             if (action.type === ADD) {
                 // Add a new notification object to the array
@@ -35,25 +37,34 @@
             return state;
         }
 
+        // Create the Redux store with the reducer
         const store = Redux.createStore(reducer);
 
+        // Main App React component
         function App() {
+            // Local state to hold the current Redux store state
             const [state, setState] = React.useState(store.getState());
+            // Subscribe to store changes and update local state
             React.useEffect(() => store.subscribe(() => setState(store.getState())), []);
 
+            // Function to add a new notification
             function addNotification() {
                 const id = Date.now();
                 // Dispatch ADD action to update the Redux store
                 store.dispatch({ type: ADD, payload: { id, text: 'New notification ' + id } });
             }
 
+            // Render the app with add button and notification list
             return (
                 <div className="app">
                     <h1>Notifications</h1>
+                    {/* Button to add a new notification */}
                     <button onClick={addNotification}>Add Notification</button>
+                    {/* Render notifications or no notifications message */}
                     {state.notifications.length ? state.notifications.map(n => (
                         <div key={n.id} className="notification">
                             <span>{n.text}</span>
+                            {/* Button to dismiss (remove) the notification */}
                             <button onClick={() => store.dispatch({ type: REMOVE, payload: n.id })}>Dismiss</button>
                         </div>
                     )) : <p>No notifications yet.</p>}
@@ -61,6 +72,7 @@
             );
         }
 
+        // Render the App component into the DOM
         ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
 </body>

@@ -15,43 +15,58 @@
 <body>
     <div id="root"></div>
     <script type="text/babel">
+        // Define the ResultApp React component for calculating semester results
         function ResultApp() {
-            // Store entered marks for each subject
+            // React state hook to manage marks for each subject
             const [marks, setMarks] = React.useState({ math: '', science: '', english: '', history: '' });
+            // React state hook to manage the output message
             const [output, setOutput] = React.useState('Enter marks and click Calculate.');
 
+            // Function to handle input changes and update state
             function handleChange(e) {
                 // Update only the changed input field in the marks state
                 setMarks({ ...marks, [e.target.name]: e.target.value });
             }
 
+            // Function to calculate total, average, and pass/fail status
             function calculate() {
+                // Convert mark values to numbers
                 const values = Object.values(marks).map(v => Number(v));
+                // Validate that all marks are numbers between 0 and 100
                 if (values.some(v => isNaN(v) || v < 0 || v > 100)) {
                     setOutput('Please enter valid marks from 0 to 100.');
                     return;
                 }
+                // Calculate total and average
                 const total = values.reduce((a, b) => a + b, 0);
                 const average = total / values.length;
+                // Determine pass or fail based on average
                 const status = average >= 40 ? 'Pass' : 'Fail';
+                // Set the output message with results
                 setOutput(`Total: ${total}, Average: ${average.toFixed(2)}, Status: ${status}`);
             }
 
+            // Render the component with input fields and calculate button
             return (
                 <div className="card">
                     <h1>Semester Result</h1>
+                    {/* Map over subjects to create input fields */}
                     {['math','science','english','history'].map(subject => (
                         <div key={subject} style={{ marginTop: '12px' }}>
                             <label style={{ display: 'block', marginBottom: '6px' }}>{subject.charAt(0).toUpperCase() + subject.slice(1)} Marks</label>
+                            {/* Controlled input for each subject */}
                             <input type="number" name={subject} value={marks[subject]} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #ccc' }} />
                         </div>
                     ))}
+                    {/* Button to trigger calculation */}
                     <button onClick={calculate} style={{ marginTop: '18px', padding: '12px 18px', border: 'none', borderRadius: '10px', background: '#007bff', color: 'white', cursor: 'pointer' }}>Calculate</button>
+                    {/* Display the calculation result */}
                     <p style={{ marginTop: '20px' }}>{output}</p>
                 </div>
             );
         }
 
+        // Render the ResultApp component into the DOM
         ReactDOM.createRoot(document.getElementById('root')).render(<ResultApp />);
     </script>
 </body>

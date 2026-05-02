@@ -15,47 +15,63 @@
 <body>
     <div id="root"></div>
     <script type="text/babel">
+        // Define the FeedbackForm React component
         function FeedbackForm() {
+            // React state hook to manage form data (name, email, feedback)
             const [form, setForm] = React.useState({ name: '', email: '', feedback: '' });
+            // React state hook to manage submission message
             const [message, setMessage] = React.useState('');
+            // React ref to focus the first input after submission
             const inputRef = React.useRef(null);
 
+            // Function to handle input changes and update form state
             function handleChange(e) {
                 // Update the form state for the field that changed
                 setForm({ ...form, [e.target.name]: e.target.value });
             }
 
+            // Function to handle form submission
             function handleSubmit(e) {
                 e.preventDefault();
+                // Validate that all fields are filled
                 if (!form.name || !form.email || !form.feedback) {
                     setMessage('Please fill all fields.');
                     return;
                 }
+                // Set success message
                 setMessage(`Thank you, ${form.name}. Feedback submitted.`);
-                // Focus the first input after submission
+                // Focus the first input field
                 inputRef.current.focus();
             }
 
+            // Render the feedback form
             return (
                 <div className="card">
                     <h1>Feedback</h1>
+                    {/* Form element with submit handler */}
                     <form onSubmit={handleSubmit}>
                         <div style={{ margin: '12px 0' }}>
+                            {/* Name input with ref for focusing */}
                             <input ref={inputRef} name="name" placeholder="Name" value={form.name} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #ccc' }} />
                         </div>
                         <div style={{ margin: '12px 0' }}>
+                            {/* Email input */}
                             <input name="email" placeholder="Email" value={form.email} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #ccc' }} />
                         </div>
                         <div style={{ margin: '12px 0' }}>
+                            {/* Feedback textarea */}
                             <textarea name="feedback" placeholder="Feedback" value={form.feedback} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #ccc', minHeight: '100px' }} />
                         </div>
+                        {/* Submit button */}
                         <button type="submit" style={{ width: '100%', padding: '12px', border: 'none', borderRadius: '10px', background: '#0f74ff', color: 'white', cursor: 'pointer' }}>Submit</button>
                     </form>
+                    {/* Display submission message */}
                     <p style={{ marginTop: '18px', color: '#333' }}>{message}</p>
                 </div>
             );
         }
 
+        // Render the FeedbackForm component into the DOM
         ReactDOM.createRoot(document.getElementById('root')).render(<FeedbackForm />);
     </script>
 </body>
